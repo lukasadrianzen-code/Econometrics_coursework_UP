@@ -1,0 +1,37 @@
+\begin{table}[H]
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Determinantes del consumo electrico del hogar (variable dependiente: kwh)},
+label={tab:regresiones},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{18}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{20}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) & (3) \\
+Artefactos etiquetados (art\_efic) & \num{5.514}*** & \num{-6.361}*** & \num{-7.633}*** \\
+& (\num{0.548}) & (\num{0.415}) & (\num{0.324}) \\
+Total de artefactos (art\_total) &  & \num{11.009}*** & \num{8.037}*** \\
+&  & (\num{0.181}) & (\num{0.159}) \\
+Log(ingreso) &  &  & \num{11.132}*** \\
+&  &  & (\num{0.824}) \\
+Miembros del hogar &  &  & \num{8.245}*** \\
+&  &  & (\num{0.209}) \\
+Urbano (1 = si vive en zona urbana) &  &  & \num{7.978}*** \\
+&  &  & (\num{0.931}) \\
+Educacion del jefe (años) &  &  & \num{0.633}*** \\
+&  &  & (\num{0.107}) \\
+Antiguedad de la vivienda &  &  & \num{0.176}*** \\
+&  &  & (\num{0.037}) \\
+Constante & \num{115.454}*** & \num{58.236}*** & \num{-52.096}*** \\
+& (\num{0.858}) & (\num{1.102}) & (\num{5.387}) \\
+Num.Obs. & \num{3000} & \num{3000} & \num{3000} \\
+R2 & \num{0.033} & \num{0.567} & \num{0.745} \\
+\end{talltblr}
+\end{table}
