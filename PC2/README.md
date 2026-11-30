@@ -58,14 +58,17 @@ Usted es analista de la Dirección General de Eficiencia Energética del Ministe
 
 A continuación se estiman las siguientes especificaciones, donde el subíndice $h$ identifica al hogar:
 
-**(1)**
-$$\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + u_h$$
+```math
+\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + u_h \qquad (1)
+```
 
-**(2)**
-$$\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + \beta_2\,\text{art\_total}_h + u_h$$
+```math
+\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + \beta_2\,\text{art\_total}_h + u_h \qquad (2)
+```
 
-**(3)**
-$$\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + \beta_2\,\text{art\_total}_h + \mathbf{X}_h'\boldsymbol{\gamma} + u_h$$
+```math
+\text{kwh}_h = \beta_0 + \beta_1\,\text{art\_efic}_h + \beta_2\,\text{art\_total}_h + \mathbf{X}_h'\boldsymbol{\gamma} + u_h \qquad (3)
+```
 
 donde $\mathbf{X}_h$ es un vector de características del hogar y de la vivienda que contiene: el logaritmo del ingreso mensual, el número de miembros, la dicotómica `urbano` (1 = urbano, 0 = rural), los años de educación del jefe del hogar y la antigüedad de la vivienda.
 
