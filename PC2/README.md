@@ -4,7 +4,7 @@
 
 **Universidad del Pacífico · Econometría I · Ciclo 2026-II**
 
-> **Nota:** este documento es una versión parafraseada y resumida del enunciado del caso. Conserva su estructura, su contexto y las preguntas, pero no reproduce el texto original, cuyos derechos pertenecen a los docentes del curso. La solución incluida en este repositorio es de elaboración propia.
+> **Nota:** este documento es una versión parafraseada y resumida del enunciado del caso. Conserva su estructura, su contexto y las preguntas, pero no reproduce el texto original, cuyos derechos pertenecen a los docentes del curso. La solución incluida en este repositorio es de elaboración propia. Asimismo, la base de datos de la pc2 no está subida por derechos de autoría de parte de los docentes.
 
 ---
 
