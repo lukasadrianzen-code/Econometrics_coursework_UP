@@ -58,19 +58,37 @@ $$\ln y_i = \beta_0 + \beta_1\, \widehat{Educ}_i + X_i'\gamma + \varepsilon_i \q
 
 donde $y_i$ es el ingreso laboral, $Educ_i$ los años de educación del registro administrativo, $X_i$ los controles y $\widehat{Educ}_i$ la educación predicha por la primera etapa (2).
 
-## Qué se analiza
+## Preguntas del caso
 
-1. **Literatura.** Por qué es difícil estimar el efecto causal con datos observacionales, qué ha encontrado la literatura con variables instrumentales y por qué sus estimaciones suelen superar a las de MCO, y qué ventajas y críticas tiene usar genética como instrumento.
-2. **Descriptivas.** Cuadro resumen y perfil de la muestra final.
-3. **Selección.** Por qué exigir tres años de ingreso positivo puede sesgar la estimación y en qué dirección.
-4. **MCO.** Ecuación (1) en cuatro especificaciones: (i) sin controles; (ii) con sexo y edad; (iii) más nacido en Lima/Callao y los cinco componentes principales; (iv) más educación de ambos padres y quintil del hogar a los 12 años. Interpretación de $\beta_1$ y qué revela su estabilidad sobre la exogeneidad de la educación.
-5. **Heterocedasticidad.** Pruebas de Breusch–Pagan y White sobre la especificación (iv).
-6. **MCG factible.** Regresión de $\ln \hat{u}_i^2$ sobre los regresores, $\hat{h}_i = \exp(\hat{g}_i)$ y mínimos cuadrados ponderados con pesos $1/\hat{h}_i$; comparación con MCO.
-7. **Autorreporte.** MCO con la educación autorreportada y MC2E usando el autorreporte como instrumento de la educación del registro. Supuesto de validez y si corrige el sesgo por heterogeneidad omitida.
-8. **Aleatoriedad del IPE.** Por qué su variación es aleatoria solo condicional al genotipo de los padres, y pruebas de balance: variables predeterminadas regresadas sobre el IPE, con y sin componentes principales.
-9. **IPE como instrumento.** Primera etapa, forma reducida y MC2E con el estadístico F, en las cuatro especificaciones. Verificación de que MC2E es el cociente entre la forma reducida y la primera etapa; interpretación y subpoblación a la que corresponde.
-10. **Restricción de exclusión.** Amenazas y análisis de sensibilidad suponiendo un efecto directo $\gamma$ del IPE sobre el ingreso: MC2E con $\ln y_i - \gamma\, IPE_i$ sobre una grilla de $\gamma \in [0, 0.08]$. Valores de $\gamma$ en que MC2E iguala a MCO y deja de ser significativo al 5 %, expresados como porcentaje de la forma reducida.
-11. **Política pública.** Evaluación crítica de trasladar un retorno por año de educación a la carrera de un becario (por ejemplo, multiplicarlo por cinco años) y recomendaciones para PRONABEC.
+### Revisión de literatura y construcción de la muestra
+
+1. **Literatura.** Revisa al menos tres papers distintos a los de la bibliografía base. ¿Por qué es difícil estimar con datos observacionales el efecto causal de la educación sobre el ingreso? ¿Qué ha encontrado la literatura con variables instrumentales y por qué sus estimaciones suelen superar a las de MCO? ¿Qué ventajas y críticas tiene usar información genética como instrumento?
+2. **Descriptivas.** Presenta un cuadro con las principales estadísticas descriptivas de la muestra final para las variables del análisis. ¿Cómo es el perfil de la muestra?
+3. **Selección.** La base exige que cada persona tenga al menos tres años con ingreso laboral positivo. ¿Por qué este criterio podría introducir sesgo de selección en el retorno a la educación y en qué dirección sesgaría el estimador?
+
+### Retornos a la educación por MCO
+
+Salvo que se indique lo contrario, se usan errores estándar robustos.
+
+4. Estima la ecuación (1) en cuatro especificaciones y preséntalas en una sola tabla: (i) sin controles; (ii) con sexo y edad; (iii) con además una dummy de nacimiento en Lima o Callao y los cinco componentes principales genéticos; (iv) con además la educación de ambos padres y el quintil del hogar a los 12 años. ¿Cómo se interpreta $\beta_1$ en la especificación (iv)? ¿Cambia sustancialmente al incluir los controles? ¿Qué sugiere esto sobre la exogeneidad de la educación?
+
+### Heterocedasticidad y MCG
+
+PRONABEC sospecha que la dispersión de los ingresos varía según el nivel educativo. Se trabaja con la especificación (iv).
+
+5. Aplica las pruebas de Breusch–Pagan y de White. Para cada una, indica la regresión auxiliar, las hipótesis nula y alternativa y el estadístico utilizado. ¿Qué se concluye? ¿Qué variable parece explicar la varianza de los errores?
+6. Estima la especificación (iv) por MCG factible: regresa $\ln \hat{u}_i^2$ sobre los regresores de (1), calcula $\hat{h}_i = \exp(\hat{g}_i)$ a partir de los valores ajustados y estima por mínimos cuadrados ponderados con pesos $1/\hat{h}_i$. ¿Cómo se comparan los coeficientes y errores estándar con los de MCO? ¿Qué ganancia se obtiene?
+
+### Variables instrumentales
+
+7. **Autorreporte.** Estima la especificación (iv) usando los años de estudio autorreportados en 2015 en lugar de la educación del registro. Luego estima por MC2E usando el autorreporte como instrumento de la educación del registro, y presenta los tres resultados en una sola tabla. ¿A qué se deben las diferencias entre los coeficientes? ¿Qué supuesto debe cumplirse para que el autorreporte sea un instrumento válido? ¿Corrige el sesgo por heterogeneidad omitida?
+8. **IPE y aleatoriedad.** ¿Por qué la segregación mendeliana genera variación aleatoria en el IPE solo condicional al genotipo de los padres, y qué implica esto al comparar personas de distintas familias? Evalúa el balance del IPE: regresa cada variable predeterminada (sexo, edad, nacimiento en Lima o Callao, educación de la madre, educación del padre y quintil del hogar a los 12 años) sobre el IPE estandarizado, primero sin controles y luego controlando por los componentes principales. ¿Está balanceado el IPE? ¿Qué problema revela cada patrón encontrado?
+9. **IPE como instrumento.** Estima las ecuaciones (2) y (3) para las cuatro especificaciones de la pregunta 4, reportando el estadístico F del IPE en la primera etapa. Para la especificación (iv), presenta en una sola tabla: (i) MCO, (ii) primera etapa, (iii) forma reducida y (iv) MC2E. ¿Coincide el estimador de MC2E con el cociente entre la forma reducida y la primera etapa? ¿Cómo se interpreta el coeficiente de MC2E y a qué subpoblación corresponde? ¿Por qué cambia según los controles incluidos?
+10. **Restricción de exclusión.** ¿Cuáles son las principales amenazas a la restricción de exclusión del IPE? Supón que el IPE tiene un efecto directo $\gamma$ sobre el log del ingreso y reestima (3) por MC2E con $\ln y_i - \gamma\, IPE_i$ como variable dependiente, para una grilla de $\gamma$ entre 0 y 0.08. ¿Desde qué valor de $\gamma$ el MC2E se iguala al de MCO? ¿Desde cuál deja de ser significativo al 5 %? Expresa ambos valores como porcentaje de la forma reducida.
+
+### Recomendaciones de política
+
+11. El director de PRONABEC sostiene que, según los resultados, cada año de educación eleva el ingreso en 12 %, que una carrera universitaria de cinco años lo elevaría en 60 % y que eso justifica plenamente ampliar Beca 18. Evalúa críticamente esta afirmación a la luz de los resultados. Discute al menos tres razones por las que el efecto estimado podría no trasladarse directamente a los becarios del programa y plantea dos recomendaciones de política coherentes con la evidencia y con sus limitaciones.
 
 ## Reproducibilidad
 
