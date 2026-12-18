@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+
+% ══ CODIFICACIÓN Y LENGUAJE ═══════════════════════════════════
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% ══ FUENTE: TIMES NEW ROMAN 11 (lo pide el enunciado) ═════════
+\usepackage{mathptmx}
+
+% ══ MATEMÁTICAS ═══════════════════════════════════════════════
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+
+% ══ PÁGINA Y ESPACIADO ════════════════════════════════════════
+\usepackage{geometry,setspace,microtype,fancyhdr,titlesec}
+
+% ══ TABLAS ════════════════════════════════════════════════════
+\usepackage{booktabs,array}
+
+% ══ GRÁFICOS ══════════════════════════════════════════════════
+\usepackage{graphicx,float,caption}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+
+% ══ LINKS ═════════════════════════════════════════════════════
+\usepackage[colorlinks=true,linkcolor=blue!70!black,urlcolor=blue]{hyperref}
+
+% ══ CONFIGURACIÓN GLOBAL ═════════════════════════════════════
+\geometry{a4paper,margin=2.54cm}      % márgenes por defecto
+\setstretch{1.15}                     % interlineado 1.15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\newcommand{\tb}{\footnotesize}       % tamaño de tablas
+
+\title{\vspace{-1.2cm}\textbf{Retornos a la educación y la lotería genética en el Perú}\\[2pt]\large Caso PC3 -- Econometría I}
+\author{Diego Escalante, Lukas Adrianzen}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\vspace{-1cm}
+
+\section{Revisión de literatura}
+
+Estimar el efecto causal de la educación sobre el ingreso con datos observacionales es difícil por tres razones. Primero, hay variables omitidas: la habilidad, la motivación y el entorno familiar afectan tanto la educación como el ingreso, así que el MCO mezcla ambos efectos (Griliches, 1977). Segundo, los años de educación se miden con error, lo que atenúa el coeficiente. Tercero, la educación es una decisión y los retornos son heterogéneos: quienes estudian más lo hacen porque esperan ganar más. El sesgo por habilidad empuja el MCO hacia arriba y el error de medición hacia abajo, por lo que la dirección neta no se conoce de antemano.
+
+La literatura con variables instrumentales busca variación en la educación que no dependa de la habilidad. Angrist y Krueger (1991) usan el trimestre de nacimiento y las leyes de asistencia obligatoria; Duflo (2001) usa la construcción de escuelas en Indonesia; Oreopoulos (2006) usa cambios en la escolaridad obligatoria; y Ashenfelter y Krueger (1994) comparan gemelos idénticos e instrumentan con el reporte del otro gemelo. En general, el VI da estimaciones iguales o mayores que el MCO. Las razones son (a) que el error de medición atenúa el MCO, (b) que el VI estima un efecto local (LATE) para quienes cambian su educación por el instrumento, que suelen tener retornos altos y restricciones de crédito (Card, 2001), y (c) que el sesgo por habilidad puede ser menor al esperado.
+
+La información genética como instrumento (aleatorización mendeliana, Davey Smith y Ebrahim, 2003) tiene la ventaja de que el genotipo se fija en la concepción, no puede ser causado por el ingreso y, dentro de una familia, se hereda al azar. Papageorge y Thom (2020) muestran que el índice poligénico predice educación e ingresos en EE.UU. Las críticas son: (a) efectos dinásticos, pues los genes no transmitidos de los padres también afectan la educación de los hijos a través del ambiente (Kong et al., 2018); (b) pleiotropía, porque las variantes pueden afectar el ingreso por salud o personalidad; y (c) menor poder predictivo y estratificación, porque los pesos vienen de poblaciones europeas (Lee et al., 2018) y la ascendencia puede correlacionarse con el ingreso.
+
+\section{Base de datos y estadísticas descriptivas}
+
+La base se construyó a partir de los cuatro archivos originales (el procedimiento completo está en el código; las tablas completas están en el Anexo). Los archivos tenían varios problemas: 140 filas duplicadas en participantes (quedan 14,000 personas); sexo codificado de ocho formas distintas (se asume 1 = hombre y 2 = mujer); fechas en dos formatos; departamentos con mayúsculas, tildes y espacios mezclados; y los códigos 98/99 en educación de los padres, que se pasaron a perdidos. Los 180 individuos del lote ``PIL'' tienen identificadores que no existen en participantes y se pierden al unir. La muestra pasa de 14,000 personas a 11,329 nacidas entre 1978 y 1990, 9,365 con genotipo QC = PASS, 9,264 con educación válida, 8,634 con al menos tres años de ingreso válido y 7,225 con información completa. El ingreso se llevó a soles de 2025 con el IPC y se promediaron los tres mayores años positivos y válidos; el IPE se estandarizó en la muestra final.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticas descriptivas de la muestra final (N = 7,225)}
+\tb
+\begin{tabular}{lrrrr}
+\toprule
+Variable & Media & D.E. & Mín. & Máx. \\
+\midrule
+Ingreso laboral (soles de 2025) & 11,384.72 & 9,912.33 & 1,161.13 & 270,190.12 \\
+Log del ingreso & 9.12 & 0.64 & 7.06 & 12.51 \\
+Educación, registro (años) & 9.95 & 2.88 & 0 & 18 \\
+Educación, autorreporte (años) & 10.00 & 3.23 & 0 & 20 \\
+Mujer & 0.51 & 0.50 & 0 & 1 \\
+Edad en 2025 & 41.02 & 3.74 & 35 & 47 \\
+Nacido en Lima o Callao & 0.34 & 0.47 & 0 & 1 \\
+Educación de la madre (años) & 6.41 & 3.32 & 0 & 17 \\
+Educación del padre (años) & 7.45 & 3.34 & 0 & 17 \\
+Quintil del hogar a los 12 años & 3.01 & 1.41 & 1 & 5 \\
+IPE estandarizado & 0.00 & 1.00 & $-$3.59 & 4.15 \\
+\bottomrule
+\multicolumn{5}{p{0.92\textwidth}}{Los cinco componentes principales tienen medias entre $-0.02$ y 0.12 y desviaciones estándar entre 0.65 y 1.01.}
+\end{tabular}
+\end{table}
+
+La muestra tiene personas de 35 a 47 años, con 51\% de mujeres. La educación promedio es de unos 10 años (secundaria incompleta): 58\% no completó la secundaria, 39\% tiene superior sin posgrado y solo 3\% tiene 16 años o más. El ingreso promedio es de S/ 11,385 al año pero la mediana es S/ 8,974, por lo que está sesgado a la derecha (de ahí el uso del log). Los padres tienen poca educación (6.4 y 7.4 años), un tercio nació en Lima o Callao y los quintiles están repartidos casi por igual. La educación del registro y la autorreportada tienen correlación de 0.89, pero coinciden exactamente solo en 27\% de los casos.
+
+\textbf{Problemas de Selección:} Exigir tres años con ingreso positivo excluye a quienes trabajaron poco entre 2021 y 2025, y esa exclusión depende de la educación: cumplen el criterio 89.6\% de quienes tienen hasta 5 años de educación y 95.8\% de quienes tienen más de 13. Solo observamos el ingreso de quienes cumplen el criterio. Entre los poco educados quedan sobre todo los que tienen características no observadas favorables (motivación, habilidad, redes) que les permitieron mantener un empleo, y se pierden los que tienen características desfavorables. Entonces $E[u_i \mid Educ_i, \text{seleccionado}]$ es mayor para los menos educados, es decir, $Cov(Educ_i,u_i \mid \text{seleccionado})<0$, y la pendiente se aplana (Asumiendo que el sesgo no cambia la magnitud del efecto). El estimador del retorno se sesgaría \textbf{hacia abajo}, aunque el sesgo probablemente es pequeño porque más del 90\% cumple el criterio.
+
+\section{Retornos a la educación por MCO}
+
+\begin{table}[H]
+\centering
+\caption{Retorno a la educación por MCO}
+\tb
+\begin{tabular}{lcccc}
+\toprule
+ & (i) & (ii) & (iii) & (iv) \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación (años) & 0.1084*** & 0.1125*** & 0.1014*** & 0.0784*** \\
+ & (0.0025) & (0.0024) & (0.0024) & (0.0026) \\
+Mujer & & $-$0.2726*** & $-$0.2702*** & $-$0.2645*** \\
+ & & (0.0125) & (0.0121) & (0.0117) \\
+Edad & & 0.0197*** & 0.0185*** & 0.0210*** \\
+ & & (0.0017) & (0.0016) & (0.0016) \\
+Lima o Callao & & & 0.2695*** & 0.2173*** \\
+ & & & (0.0143) & (0.0143) \\
+Educación de la madre & & & & 0.0172*** \\
+ & & & & (0.0024) \\
+Educación del padre & & & & 0.0179*** \\
+ & & & & (0.0024) \\
+\midrule
+Componentes principales (1--5) & No & No & Sí & Sí \\
+Quintil del hogar (12 años) & No & No & No & Sí \\
+N & 7,225 & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.241 & 0.301 & 0.348 & 0.389 \\
+\bottomrule
+\multicolumn{5}{p{0.85\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01, ** p<0.05, * p<0.1. El quintil entra como dummies.}
+\end{tabular}
+\end{table}
+
+En la especificación (iv), un año adicional de educación se asocia con un aumento de 7.8\% del ingreso laboral ($e^{0.0784}-1\approx 8.2\%$), manteniendo constantes el sexo, la edad, el lugar de nacimiento, la ascendencia genética, la educación de los padres y el nivel del hogar. El coeficiente sí cambia con los controles: baja de 0.108 a 0.078 (28\%), sobre todo al agregar la educación de los padres y el quintil (23\% de caída entre (iii) y (iv)). \textbf{Esto indica que la educación no es exógena}: quienes estudian más vienen de hogares con padres más educados y más ricos, que también generan más ingreso por otras vías (redes, colegios, capital cultural). Como el coeficiente aún cambia al agregar controles observables, probablemente quedan factores no observados (habilidad, motivación) y 0.078 podría seguir sesgado hacia arriba, mientras que el error de medición y la selección lo sesgan hacia abajo, así que no se puede asegurar la dirección neta del sesgo.
+
+\section{Heterocedasticidad y MCG factible}
+
+Se usa la especificación (iv), con 15 regresores además de la constante. Sea $\hat u_i$ el residuo de MCO.
+
+\textbf{Breusch--Pagan:} La regresión auxiliar es $\hat u_i^2$ sobre todos los regresores del modelo. $H_0$: todos los coeficientes de la auxiliar son cero (homocedasticidad, $Var(u_i|X_i)=\sigma^2$); $H_1$: al menos uno es distinto de cero. El estadístico es $LM=nR^2_{aux}\sim\chi^2_{15}$. Con $R^2_{aux}=0.0667$, $LM=481.7$ (p<0.001).
+
+\textbf{White:} La regresión auxiliar es $\hat u_i^2$ sobre los regresores, sus cuadrados y productos cruzados (sin columnas redundantes, quedan 135 además de la constante). $H_0$: homocedasticidad; $H_1$: la varianza depende de los regresores de forma lineal, cuadrática o por interacciones. Con $R^2_{aux}=0.0963$, $LM=nR^2=696.1\sim\chi^2_{135}$ (p<0.001).
+
+Se rechaza homocedasticidad al 1\% en ambas pruebas. La variable que explica la varianza es la educación: su coeficiente en la auxiliar de BP es 0.0368 ($t=19.7$) y casi ninguna otra variable es significativa. La media del residuo al cuadrado sube de 0.13 (hasta 6 años de educación) a 0.20 (7--11), 0.34 (12--14) y 0.63 (15 o más): los ingresos de quienes tienen estudios superiores dependen mucho de la carrera, la institución y el empleo. Los errores estándar usuales son inválidos (para $\hat\beta_1$, 0.0024 frente a 0.0026 robusto), por lo que se usan robustos en todo el trabajo.
+
+\textbf{MCG factible:} Se regresó $\ln\hat u_i^2$ sobre los regresores de (iv), se calculó $\hat h_i=\exp(\hat g_i)$ y se estimó por mínimos cuadrados ponderados con pesos $1/\hat h_i$.
+
+\begin{table}[H]
+\centering
+\caption{MCO y MCG factible (especificación iv)}
+\tb
+\begin{tabular}{lccc}
+\toprule
+ & (1) MCO (robusto) & (2) MCO (usual) & (3) MCGF \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación (años) & 0.0784*** & 0.0784*** & 0.0794*** \\
+ & (0.0026) & (0.0024) & (0.0022) \\
+Mujer & $-$0.2645*** & $-$0.2645*** & $-$0.3072*** \\
+ & (0.0117) & (0.0117) & (0.0108) \\
+Educación de la madre & 0.0172*** & 0.0172*** & 0.0157*** \\
+ & (0.0024) & (0.0024) & (0.0022) \\
+Educación del padre & 0.0179*** & 0.0179*** & 0.0188*** \\
+ & (0.0024) & (0.0024) & (0.0022) \\
+\midrule
+Otros controles de (iv) & Sí & Sí & Sí \\
+N & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.389 & 0.437 \\
+\bottomrule
+\multicolumn{4}{p{0.8\textwidth}}{Errores estándar entre paréntesis. *** p<0.01, ** p<0.05, * p<0.1. El R-cuadrado del MCGF es del modelo ponderado.}
+\end{tabular}
+\end{table}
+
+Los coeficientes son casi iguales (0.0784 frente a 0.0794, una diferencia menor a un error estándar), como se espera porque la heterocedasticidad no sesga el MCO. Lo que cambia son los errores estándar: el del retorno baja de 0.0026 (MCO robusto) a 0.0022, es decir, 15\% menos. La ganancia es entonces de \textbf{eficiencia}, porque el MCGF da más peso a las observaciones de menor varianza (las menos educadas). No corrige el sesgo: si la educación es endógena, sigue sesgado. Además solo es eficiente si el modelo de la varianza (forma funcional) es correcto.
+
+\section{Autorreporte de la educación y MC2E}
+
+\begin{table}[H]
+\centering
+\caption{Registro, autorreporte y MC2E (especificación iv)}
+\tb
+\begin{tabular}{lccc}
+\toprule
+ & (1) MCO (registro) & (2) MCO (autorreporte) & (3) MC2E \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación, registro (años) & 0.0784*** & & 0.0788*** \\
+ & (0.0026) & & (0.0029) \\
+Educación, autorreporte (años) & & 0.0588*** & \\
+ & & (0.0022) & \\
+\midrule
+Controles de (iv) & Sí & Sí & Sí \\
+N & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.365 & 0.389 \\
+\bottomrule
+\multicolumn{4}{p{0.85\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01. El MC2E instrumenta la educación del registro con el autorreporte (primera etapa: 0.746, F robusta = 20,303).}
+\end{tabular}
+\end{table}
+
+El coeficiente con el autorreporte (0.0588) es 25\% menor que con el registro (0.0784). Es el sesgo de atenuación típico del error de medición: el autorreporte viene de una encuesta de 2015, coincide con el registro solo en 27\% de los casos y la diferencia absoluta promedio es de 1.1 años. Con MC2E el coeficiente (0.0788) es prácticamente igual al del registro con MCO (0.0784). Es decir, el MC2E recupera el coeficiente no atenuado, lo que es consistente con que el registro administrativo casi no tiene error de medición (si lo tuviera, el MC2E sería mayor que el MCO). Su error estándar es algo mayor (0.0029).
+
+Para que el autorreporte sea un instrumento válido se requiere (i) relevancia $Cov(Autorreporte_i,Educ_i\mid X_i) \ne0$, educación registrada debe estar correlacionada con la educación autorreportada, y (ii) exogeneidad, $Cov(Autorreporte_i,u_i\mid X_i)=0$: el error de medición del autorreporte debe ser clásico, es decir, no estar correlacionado con la educación verdadera, con el error del registro ni con el error del modelo de ingresos. \textbf{No corrige el sesgo por heterogeneidad omitida}: el autorreporte es la misma educación con ruido, así que está correlacionado con la habilidad y el entorno familiar igual que la educación, y si $Cov(Educ_i,u_i)\neq0$ también $Cov(Autorreporte_i,u_i)\neq0$. Que MC2E y MCO coincidan solo indica que no hay atenuación que corregir, no que la educación sea exógena.
+
+\section{El IPE como instrumento}
+
+\textbf{Segregación mendeliana y balance:} En la meiosis cada padre transmite al azar una de sus dos copias de cada variante, así que el genotipo del hijo es un sorteo entre las combinaciones que permite el genotipo de sus padres. Dos hermanos reciben sorteos distintos y su diferencia en el IPE es aleatoria, pero eso solo vale \textit{dado} el genotipo de los padres. Sin condicionar, $IPE_i=f(\text{genotipo de los padres})+\text{ruido mendeliano}_i$, y los genes de los padres afectan su educación, ingreso, barrio y crianza (efectos dinásticos) y su ascendencia (estratificación). Al comparar personas de \textit{distintas familias}, la diferencia en el IPE mezcla el ruido aleatorio con diferencias entre familias que afectan el ingreso por otras vías. Sin hermanos ni genotipo de los padres en la CPGD, solo podemos usar proxies (componentes principales, educación y nivel del hogar), así que la independencia del IPE es aproximada y hay que probarla.
+
+\begin{table}[H]
+\centering
+\caption{Balance del IPE: coeficiente del IPE estandarizado sobre variables predeterminadas}
+\tb
+\begin{tabular}{lcc}
+\toprule
+Variable dependiente & (1) Sin controles & (2) Con PC 1--5 \\
+\midrule
+Mujer & 0.0070 (0.0059) & 0.0100* (0.0061) \\
+Edad & 0.0316 (0.0438) & 0.0185 (0.0452) \\
+Nacido en Lima o Callao & 0.0468*** (0.0054) & $-$0.0048 (0.0053) \\
+Educación de la madre & 1.0144*** (0.0367) & 0.9930*** (0.0384) \\
+Educación del padre & 1.0492*** (0.0368) & 1.0166*** (0.0382) \\
+Quintil del hogar a los 12 años & 0.3449*** (0.0158) & 0.3457*** (0.0164) \\
+\bottomrule
+\multicolumn{3}{p{0.9\textwidth}}{Cada celda es una regresión distinta (N = 7,225). Errores estándar robustos entre paréntesis. *** p<0.01, * p<0.1.}
+\end{tabular}
+\end{table}
+
+El IPE \textbf{no está balanceado}, y cada patrón revela un problema distinto. Sexo y edad están balanceados (coeficientes cercanos a cero), como se espera. Lima o Callao sí lo está solo después de controlar por los PC: sin controles, una desviación estándar más de IPE aumenta 4.7 puntos porcentuales la probabilidad de haber nacido allí, lo que refleja \textbf{estratificación poblacional} (el IPE captura ascendencia), y los PC la corrigen. La educación de los padres (cerca de un año por desviación estándar) y el quintil del hogar (0.35) siguen fuertemente asociados con el IPE aun con PC: esto revela \textbf{efectos dinásticos}. El hijo no puede causar la educación de sus padres ni el ingreso del hogar a los 12 años, así que la asociación viene de que hereda genes de padres que ya tenían más educación e ingreso. Los PC no corrigen esto, y en la especificación (iv) se controla por estas variables solo de forma imperfecta (son declaradas y tienen valores perdidos).
+
+\begin{table}[H]
+\centering
+\caption{Primera etapa, forma reducida y MC2E con el IPE como instrumento}
+\tb
+\begin{tabular}{lccccc}
+\toprule
+Espec. & MCO & Primera etapa & F (IPE) & Forma reducida & MC2E \\
+\midrule
+(i) & 0.1084*** & 1.0574*** & 1,121.5 & 0.1699*** & 0.1607*** \\
+ & (0.0025) & (0.0316) & & (0.0073) & (0.0064) \\
+(ii) & 0.1125*** & 1.0587*** & 1,134.5 & 0.1714*** & 0.1619*** \\
+ & (0.0024) & (0.0314) & & (0.0071) & (0.0061) \\
+(iii) & 0.1014*** & 1.0315*** & 1,024.4 & 0.1519*** & 0.1473*** \\
+ & (0.0024) & (0.0322) & & (0.0072) & (0.0064) \\
+(iv) & 0.0784*** & 0.6612*** & 431.0 & 0.0757*** & 0.1146*** \\
+ & (0.0026) & (0.0319) & & (0.0071) & (0.0102) \\
+\bottomrule
+\multicolumn{6}{p{0.95\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01. Primera etapa: variable dependiente es la educación; forma reducida y MC2E: log del ingreso. F robusta del IPE.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Especificación (iv): MCO, primera etapa, forma reducida y MC2E}
+\tb
+\begin{tabular}{lcccc}
+\toprule
+ & (1) MCO & (2) Primera etapa & (3) Forma reducida & (4) MC2E \\
+Variable dependiente & Log ingreso & Educación & Log ingreso & Log ingreso \\
+\midrule
+Educación (años) & 0.0784*** & & & 0.1146*** \\
+ & (0.0026) & & & (0.0102) \\
+IPE estandarizado & & 0.6612*** & 0.0757*** & \\
+ & & (0.0319) & (0.0071) & \\
+\midrule
+Controles de (iv) & Sí & Sí & Sí & Sí \\
+N & 7,225 & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.296 & 0.306 & 0.369 \\
+F del IPE & & 431.0 & & \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01.}
+\end{tabular}
+\end{table}
+
+En la especificación (iv), el cociente entre la forma reducida y la primera etapa es $0.0757/0.6612=0.1146$, que coincide con el MC2E: con un instrumento y un regresor endógeno, el MC2E es el estimador de Wald. El instrumento es fuerte (F = 431 en (iv) y más de 1,000 en las demás); una desviación estándar más de IPE aumenta la educación en 0.66 años. Un año adicional de educación aumenta el ingreso en 11.5\% ($e^{0.1146}-1\approx 12.1\%$; IC al 95\%: 9.5\% a 13.5\%), 3.6 puntos más que el MCO (diferencia de unos 3.7 errores estándar). Este efecto corresponde a los \textit{compliers}, las personas cuya educación cambia por su predisposición genética, y requiere monotonicidad (un IPE mayor no reduce la educación de nadie). Es un LATE y no el retorno para toda la población.
+
+El MC2E cambia con los controles (0.161, 0.162, 0.147 y 0.115) porque, como muestra el balance, el IPE no es independiente de la ascendencia ni de la familia y solo es válido \textit{condicional} en los controles. Los PC eliminan la variación asociada con la ascendencia (el coeficiente baja 9\%) y la educación de los padres y el quintil eliminan la que viene de los padres: la primera etapa cae de 1.03 a 0.66 y la forma reducida se reduce a la mitad (0.152 a 0.076), sale de las especificaciones $(iii)$ y $(iv)$. Lo que queda se parece más a variación aleatoria dentro de la familia. Como el coeficiente sigue bajando hacia el MCO, los controles imperfectos quizá no eliminan todo el sesgo y el retorno verdadero podría ser menor.
+
+\section{Restricción de exclusión}
+
+La exclusión exige que el IPE afecte el ingreso solo a través de la educación. Las amenazas son: (a) efectos dinásticos, ya evidenciados en el balance; (b) pleiotropía, porque las variantes pueden afectar el ingreso por salud, personalidad o habilidades que se pagan en el mercado aun con los mismos años de estudio; (c) estratificación, que los PC controlan solo parcialmente; (d) emparejamiento selectivo, que refuerza la correlación entre el IPE y el entorno familiar; y (e) el menor poder del índice en poblaciones no europeas, que lo hace más susceptible a capturar ascendencia.
+
+Si el IPE tiene un efecto directo $\gamma$, el modelo es $\ln y_i=\beta_0+\beta_1Educ_i+\gamma IPE_i+X_i'\delta+\varepsilon_i$, y se estima el MC2E con $\ln y_i-\gamma IPE_i$, lo que da $\hat\beta_1(\gamma)=(\hat\pi_{FR}-\gamma)/\hat\pi_{PE}$.
+
+\begin{table}[H]
+\centering
+\caption{MC2E de $\ln y-\gamma\,IPE$ según el efecto directo $\gamma$ (especificación iv)}
+\tb
+\begin{tabular}{lccccccccc}
+\toprule
+$\gamma$ & 0.00 & 0.01 & 0.02 & 0.03 & 0.04 & 0.05 & 0.06 & 0.07 & 0.08 \\
+\midrule
+Retorno MC2E & 0.1146 & 0.0994 & 0.0843 & 0.0692 & 0.0541 & 0.0389 & 0.0238 & 0.0087 & $-$0.0064 \\
+Error estándar & 0.0102 & 0.0101 & 0.0101 & 0.0101 & 0.0101 & 0.0103 & 0.0104 & 0.0106 & 0.0109 \\
+Estadístico $t$ & 11.23 & 9.84 & 8.37 & 6.86 & 5.33 & 3.79 & 2.28 & 0.82 & $-$0.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El MC2E se iguala al MCO cuando $\gamma=\hat\pi_{FR}-\hat\beta_{MCO}\hat\pi_{PE}=0.0757-0.0784\times0.6612=0.0239$, es decir, \textbf{31.6\% de la forma reducida}. Deja de ser significativo al 5\% desde $\gamma\approx0.0622$, es decir, \textbf{82.1\% de la forma reducida}. Entonces, la conclusión de que el retorno es positivo es robusta, pero la de que el IPE da un retorno mayor que el MCO es frágil, porque desaparece con un efecto directo de solo 2.4\% por desviación estándar.
+
+  \begin{figure}[H]
+      \centering
+      \includegraphics[width=0.8\linewidth]{image.png}
+      \caption{Sensibilidad del retorno MC2E a un efecto directo del IPE sobre el ingreso (especificación iv). La línea continua es el MC2E de $\ln y-\gamma\,IPE$ y las punteadas negras su IC al 95\% con errores robustos. La línea horizontal roja es el MCO (0.0784). La vertical roja ($\gamma=0.0239$, 31.6\% de la forma reducida) marca donde el MC2E iguala al MCO, y la azul ($\gamma\approx0.0622$, 82.1\%) donde deja de ser significativo al 5\%.}
+      \label{fig:placeholder}
+  \end{figure}
+
+\section{Recomendaciones de política}
+
+El 12\,\% del director corresponde a nuestro MC2E, pero su conclusión no se sostiene. Primero, el cálculo: en un modelo log-lineal, cinco años equivalen a $e^{5\times 0{,}1146}-1 \approx 77\,\%$ y no a $60\,\%$; este es un detalle menor, y además favorece al director.
+
+Segundo, el 12\,\% no es seguro. Proviene de un instrumento que no está balanceado y, con un efecto directo de 2.4\,\% por desviación estándar del IPE, el MC2E daría lo mismo que el MCO (7.8\,\%). Si el IPE tiene un efecto directo positivo (por ejemplo, porque recoge el entorno familiar), el MC2E sobrestima el retorno y el 12\,\% sería más bien un techo; sin embargo, el LATE o el error de medida podrían empujar en sentido contrario, de modo que ni siquiera esto está garantizado. Tampoco el 7.8\,\% del MCO es un piso seguro: el sesgo por habilidad lo infla y el error de medida lo atenúa. Por eso un rango de 8\,\% a 12\,\% es más razonable que un valor único. Además, el 12\,\% es una estimación puntual: su intervalo de confianza al 95\,\% es 8 \% a 12 \%, de modo que tratarlo como un número exacto exagera la precisión de la evidencia.
+
+Además, el efecto estimado no se traslada directamente a los becarios, por al menos cinco razones. Primero, el MC2E es un LATE: mide el retorno de quienes responden a la predisposición genética, mientras que los becarios cambian su educación por una restricción económica (la beca) y su retorno puede ser distinto (quizás mayor, pero no lo sabemos). Segundo, hay extrapolación: la variación de los datos viene sobre todo de la secundaria (promedio de 10 años; solo 2.9\,\% tiene 16 años o más), y no se puede asumir que cada año de una carrera completa rinda igual, pues los títulos suelen tener un premio especial y la calidad de la institución importa. Tercero, la estimación es de equilibrio parcial: ampliar mucho la oferta de graduados puede bajar el retorno por año. Cuarto, los datos son de personas de 35 a 47 años con ingresos de 2021--2025 y con selección por el criterio de tres años, mientras que los becarios enfrentarán otro mercado laboral. Quinto, el retorno es bruto: no descuenta el costo de la beca, el ingreso no percibido mientras se estudia ni la deserción.
+
+\textbf{Recomendaciones.} (1) Usar en el análisis costo-beneficio un rango conservador de retornos (8\,\% a 12\,\%, con escenarios más bajos), neto de costos y deserción, en lugar de un único valor de 12\,\%. (2) Diseñar la ampliación de Beca 18 para evaluarla con su propia población, aprovechando el puntaje de corte (regresión discontinua) o sorteos en el margen y vinculando a los becarios con registros de planilla o SUNAT; así se mide el retorno de los becarios y se acompaña la beca con apoyo para completar los estudios, ya que la literatura sugiere que los retornos podrían concentrarse en ese tramo, algo que nuestros datos no permiten verificar.
+
+
+\newpage
+\section*{Referencias}
+\footnotesize\setstretch{1.0}\setlength{\parskip}{2pt}
+\setlength{\hangindent}{1.5em}\setlength{\parindent}{0pt}
+
+\hangindent=1.5em Angrist, J. y Krueger, A. (1991). Does compulsory school attendance affect schooling and earnings? \textit{Quarterly Journal of Economics}, 106(4), 979--1014.\par
+\hangindent=1.5em Ashenfelter, O. y Krueger, A. (1994). Estimates of the economic return to schooling from a new sample of twins. \textit{American Economic Review}, 84(5), 1157--1173.\par
+\hangindent=1.5em Card, D. (2001). Estimating the return to schooling: Progress on some persistent econometric problems. \textit{Econometrica}, 69(5), 1127--1160.\par
+\hangindent=1.5em Davey Smith, G. y Ebrahim, S. (2003). ``Mendelian randomization'': can genetic epidemiology contribute to understanding environmental determinants of disease? \textit{International Journal of Epidemiology}, 32(1), 1--22.\par
+\hangindent=1.5em Duflo, E. (2001). Schooling and labor market consequences of school construction in Indonesia. \textit{American Economic Review}, 91(4), 795--813.\par
+\hangindent=1.5em Griliches, Z. (1977). Estimating the returns to schooling: Some econometric problems. \textit{Econometrica}, 45(1), 1--22.\par
+\hangindent=1.5em Heckman, J. (1979). Sample selection bias as a specification error. \textit{Econometrica}, 47(1), 153--161.\par
+\hangindent=1.5em Kong, A. et al. (2018). The nature of nurture: Effects of parental genotypes. \textit{Science}, 359(6374), 424--428.\par
+\hangindent=1.5em Lee, J. et al. (2018). Gene discovery and polygenic prediction from a genome-wide association study of educational attainment in 1.1 million individuals. \textit{Nature Genetics}, 50, 1112--1121.\par
+\hangindent=1.5em Oreopoulos, P. (2006). Estimating average and local average treatment effects of education when compulsory schooling laws really matter. \textit{American Economic Review}, 96(1), 152--175.\par
+\hangindent=1.5em Papageorge, N. y Thom, K. (2020). Genes, education, and labor market outcomes: Evidence from the Health and Retirement Study. \textit{Journal of the European Economic Association}, 18(3), 1351--1399.\par
+
+\clearpage
+\normalsize\setstretch{1.15}\setlength{\parskip}{3pt}
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\section*{Anexo: tablas completas}
+Las tablas del anexo reportan todos los coeficientes de las estimaciones presentadas en el texto.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticas descriptivas completas de la muestra final}
+\label{tab:a0}
+\tb
+\begin{tabular}{lrrrrr}
+\toprule
+Variable & N & Media & D.E. & Mín. & Máx. \\
+\midrule
+Ingreso laboral (soles de 2025) & 7,225 & 11,384.72 & 9,912.33 & 1,161.13 & 270,190.12 \\
+Log del ingreso & 7,225 & 9.12 & 0.64 & 7.06 & 12.51 \\
+Educación, registro (años) & 7,225 & 9.95 & 2.88 & 0.00 & 18.00 \\
+Educación, autorreporte (años) & 7,225 & 10.00 & 3.23 & 0.00 & 20.00 \\
+Mujer & 7,225 & 0.51 & 0.50 & 0.00 & 1.00 \\
+Edad en 2025 & 7,225 & 41.02 & 3.74 & 35.00 & 47.00 \\
+Nacido en Lima o Callao & 7,225 & 0.34 & 0.47 & 0.00 & 1.00 \\
+Educación de la madre (años) & 7,225 & 6.41 & 3.32 & 0.00 & 17.00 \\
+Educación del padre (años) & 7,225 & 7.45 & 3.34 & 0.00 & 17.00 \\
+Quintil del hogar a los 12 años & 7,225 & 3.01 & 1.41 & 1.00 & 5.00 \\
+IPE estandarizado & 7,225 & 0.00 & 1.00 & $-$3.59 & 4.15 \\
+PC1 & 7,225 & 0.12 & 0.76 & $-$2.67 & 2.58 \\
+PC2 & 7,225 & 0.04 & 0.65 & $-$2.24 & 2.85 \\
+PC3 & 7,225 & $-$0.02 & 0.99 & $-$3.58 & 3.37 \\
+PC4 & 7,225 & $-$0.02 & 1.01 & $-$3.35 & 4.18 \\
+PC5 & 7,225 & $-$0.02 & 1.01 & $-$3.83 & 3.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Retorno a la educación por MCO: todos los coeficientes}
+\label{tab:a1}
+\tb
+\begin{tabular}{lcccc}
+\toprule
+ & (i) & (ii) & (iii) & (iv) \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación, registro (años) & 0.1084*** & 0.1125*** & 0.1014*** & 0.0784*** \\
+ & (0.0025) & (0.0024) & (0.0024) & (0.0026) \\
+Mujer &  & $-$0.2726*** & $-$0.2702*** & $-$0.2645*** \\
+ &  & (0.0125) & (0.0121) & (0.0117) \\
+Edad &  & 0.0197*** & 0.0185*** & 0.0210*** \\
+ &  & (0.0017) & (0.0016) & (0.0016) \\
+Lima o Callao &  &  & 0.2695*** & 0.2173*** \\
+ &  &  & (0.0143) & (0.0143) \\
+PC1 &  &  & 0.0374*** & 0.0402*** \\
+ &  &  & (0.0087) & (0.0084) \\
+PC2 &  &  & 0.0016 & 0.0032 \\
+ &  &  & (0.0093) & (0.0090) \\
+PC3 &  &  & $-$0.0069 & $-$0.0068 \\
+ &  &  & (0.0061) & (0.0059) \\
+PC4 &  &  & $-$0.0033 & $-$0.0036 \\
+ &  &  & (0.0060) & (0.0058) \\
+PC5 &  &  & 0.0021 & 0.0039 \\
+ &  &  & (0.0061) & (0.0059) \\
+Educación de la madre &  &  &  & 0.0172*** \\
+ &  &  &  & (0.0024) \\
+Educación del padre &  &  &  & 0.0179*** \\
+ &  &  &  & (0.0024) \\
+Quintil 2 &  &  &  & 0.0764*** \\
+ &  &  &  & (0.0179) \\
+Quintil 3 &  &  &  & 0.1051*** \\
+ &  &  &  & (0.0199) \\
+Quintil 4 &  &  &  & 0.1225*** \\
+ &  &  &  & (0.0218) \\
+Quintil 5 &  &  &  & 0.1785*** \\
+ &  &  &  & (0.0262) \\
+Constante & 8.0421*** & 7.3324*** & 7.3943*** & 7.1963*** \\
+ & (0.0239) & (0.0735) & (0.0716) & (0.0718) \\
+\midrule
+N & 7,225 & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.241 & 0.301 & 0.348 & 0.389 \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01, ** p<0.05, * p<0.1.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Especificación (iv) con el IPE como instrumento: todos los coeficientes}
+\label{tab:a2}
+\tb
+\begin{tabular}{lcccc}
+\toprule
+ & (1) MCO & (2) Primera etapa & (3) Forma reducida & (4) MC2E \\
+Variable dependiente & Log ingreso & Educación & Log ingreso & Log ingreso \\
+\midrule
+Educación, registro (años) & 0.0784*** &  &  & 0.1146*** \\
+ & (0.0026) &  &  & (0.0102) \\
+IPE estandarizado &  & 0.6612*** & 0.0757*** &  \\
+ &  & (0.0319) & (0.0071) &  \\
+Mujer & $-$0.2645*** & 0.1740*** & $-$0.2518*** & $-$0.2717*** \\
+ & (0.0117) & (0.0570) & (0.0124) & (0.0121) \\
+Edad & 0.0210*** & $-$0.0443*** & 0.0172*** & 0.0222*** \\
+ & (0.0016) & (0.0078) & (0.0017) & (0.0017) \\
+Lima o Callao & 0.2173*** & 0.6016*** & 0.2706*** & 0.2017*** \\
+ & (0.0143) & (0.0686) & (0.0152) & (0.0151) \\
+PC1 & 0.0402*** & $-$0.0332 & 0.0290*** & 0.0328*** \\
+ & (0.0084) & (0.0431) & (0.0094) & (0.0089) \\
+PC2 & 0.0032 & 0.0440 & 0.0062 & 0.0011 \\
+ & (0.0090) & (0.0446) & (0.0097) & (0.0092) \\
+PC3 & $-$0.0068 & 0.0386 & $-$0.0041 & $-$0.0086 \\
+ & (0.0059) & (0.0295) & (0.0064) & (0.0060) \\
+PC4 & $-$0.0036 & 0.0131 & $-$0.0027 & $-$0.0042 \\
+ & (0.0058) & (0.0279) & (0.0062) & (0.0059) \\
+PC5 & 0.0039 & 0.0069 & 0.0045 & 0.0037 \\
+ & (0.0059) & (0.0278) & (0.0062) & (0.0060) \\
+Educación de la madre & 0.0172*** & 0.1369*** & 0.0263*** & 0.0107*** \\
+ & (0.0024) & (0.0117) & (0.0026) & (0.0030) \\
+Educación del padre & 0.0179*** & 0.1396*** & 0.0272*** & 0.0112*** \\
+ & (0.0024) & (0.0115) & (0.0025) & (0.0030) \\
+Quintil 2 & 0.0764*** & 0.2360** & 0.0940*** & 0.0670*** \\
+ & (0.0179) & (0.0938) & (0.0192) & (0.0184) \\
+Quintil 3 & 0.1051*** & 0.5066*** & 0.1452*** & 0.0871*** \\
+ & (0.0199) & (0.1016) & (0.0215) & (0.0207) \\
+Quintil 4 & 0.1225*** & 0.7344*** & 0.1809*** & 0.0968*** \\
+ & (0.0218) & (0.1095) & (0.0234) & (0.0231) \\
+Quintil 5 & 0.1785*** & 1.0310*** & 0.2610*** & 0.1429*** \\
+ & (0.0262) & (0.1269) & (0.0279) & (0.0281) \\
+Constante & 7.1963*** & 9.0567*** & 7.9427*** & 6.9053*** \\
+ & (0.0718) & (0.3471) & (0.0749) & (0.1079) \\
+\midrule
+N & 7,225 & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.296 & 0.306 & 0.369 \\
+F del IPE &  & 431.0 &  &  \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01, ** p<0.05, * p<0.1.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Registro, autorreporte y MC2E: todos los coeficientes}
+\label{tab:a3}
+\tb
+\begin{tabular}{lccc}
+\toprule
+ & (1) MCO registro & (2) MCO autorreporte & (3) MC2E \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación, registro (años) & 0.0784*** &  & 0.0788*** \\
+ & (0.0026) &  & (0.0029) \\
+Educación, autorreporte (años) &  & 0.0588*** &  \\
+ &  & (0.0022) &  \\
+Mujer & $-$0.2645*** & $-$0.2563*** & $-$0.2646*** \\
+ & (0.0117) & (0.0119) & (0.0117) \\
+Edad & 0.0210*** & 0.0207*** & 0.0210*** \\
+ & (0.0016) & (0.0016) & (0.0016) \\
+Lima o Callao & 0.2173*** & 0.2252*** & 0.2171*** \\
+ & (0.0143) & (0.0145) & (0.0143) \\
+PC1 & 0.0402*** & 0.0439*** & 0.0401*** \\
+ & (0.0084) & (0.0086) & (0.0084) \\
+PC2 & 0.0032 & 0.0034 & 0.0032 \\
+ & (0.0090) & (0.0093) & (0.0090) \\
+PC3 & $-$0.0068 & $-$0.0052 & $-$0.0069 \\
+ & (0.0059) & (0.0060) & (0.0059) \\
+PC4 & $-$0.0036 & $-$0.0026 & $-$0.0036 \\
+ & (0.0058) & (0.0059) & (0.0058) \\
+PC5 & 0.0039 & 0.0040 & 0.0039 \\
+ & (0.0059) & (0.0060) & (0.0059) \\
+Educación de la madre & 0.0172*** & 0.0197*** & 0.0171*** \\
+ & (0.0024) & (0.0025) & (0.0024) \\
+Educación del padre & 0.0179*** & 0.0219*** & 0.0179*** \\
+ & (0.0024) & (0.0024) & (0.0024) \\
+Quintil 2 & 0.0764*** & 0.0775*** & 0.0763*** \\
+ & (0.0179) & (0.0183) & (0.0179) \\
+Quintil 3 & 0.1051*** & 0.1128*** & 0.1049*** \\
+ & (0.0199) & (0.0202) & (0.0199) \\
+Quintil 4 & 0.1225*** & 0.1369*** & 0.1222*** \\
+ & (0.0218) & (0.0222) & (0.0218) \\
+Quintil 5 & 0.1785*** & 0.1986*** & 0.1781*** \\
+ & (0.0262) & (0.0267) & (0.0262) \\
+Constante & 7.1963*** & 7.3408*** & 7.1931*** \\
+ & (0.0718) & (0.0726) & (0.0723) \\
+\midrule
+N & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.365 & 0.389 \\
+\bottomrule
+\multicolumn{4}{p{0.95\textwidth}}{Errores estándar robustos entre paréntesis. *** p<0.01, ** p<0.05, * p<0.1. El MC2E instrumenta la educación del registro con el autorreporte.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{MCO y MCG factible: todos los coeficientes}
+\label{tab:a4}
+\tb
+\begin{tabular}{lccc}
+\toprule
+ & (1) MCO robusto & (2) MCO usual & (3) MCGF \\
+Variable dependiente & Log ingreso & Log ingreso & Log ingreso \\
+\midrule
+Educación, registro (años) & 0.0784*** & 0.0784*** & 0.0794*** \\
+ & (0.0026) & (0.0024) & (0.0022) \\
+Mujer & $-$0.2645*** & $-$0.2645*** & $-$0.3072*** \\
+ & (0.0117) & (0.0117) & (0.0108) \\
+Edad & 0.0210*** & 0.0210*** & 0.0210*** \\
+ & (0.0016) & (0.0016) & (0.0015) \\
+Lima o Callao & 0.2173*** & 0.2173*** & 0.2256*** \\
+ & (0.0143) & (0.0142) & (0.0133) \\
+PC1 & 0.0402*** & 0.0402*** & 0.0400*** \\
+ & (0.0084) & (0.0085) & (0.0078) \\
+PC2 & 0.0032 & 0.0032 & $-$0.0013 \\
+ & (0.0090) & (0.0090) & (0.0083) \\
+PC3 & $-$0.0068 & $-$0.0068 & $-$0.0020 \\
+ & (0.0059) & (0.0059) & (0.0054) \\
+PC4 & $-$0.0036 & $-$0.0036 & $-$0.0023 \\
+ & (0.0058) & (0.0058) & (0.0053) \\
+PC5 & 0.0039 & 0.0039 & 0.0000 \\
+ & (0.0059) & (0.0058) & (0.0053) \\
+Educación de la madre & 0.0172*** & 0.0172*** & 0.0157*** \\
+ & (0.0024) & (0.0024) & (0.0022) \\
+Educación del padre & 0.0179*** & 0.0179*** & 0.0188*** \\
+ & (0.0024) & (0.0024) & (0.0022) \\
+Quintil 2 & 0.0764*** & 0.0764*** & 0.0777*** \\
+ & (0.0179) & (0.0194) & (0.0169) \\
+Quintil 3 & 0.1051*** & 0.1051*** & 0.0988*** \\
+ & (0.0199) & (0.0204) & (0.0184) \\
+Quintil 4 & 0.1225*** & 0.1225*** & 0.1130*** \\
+ & (0.0218) & (0.0222) & (0.0204) \\
+Quintil 5 & 0.1785*** & 0.1785*** & 0.1704*** \\
+ & (0.0262) & (0.0261) & (0.0243) \\
+Constante & 7.1963*** & 7.1963*** & 7.2116*** \\
+ & (0.0718) & (0.0725) & (0.0661) \\
+\midrule
+N & 7,225 & 7,225 & 7,225 \\
+R-cuadrado & 0.389 & 0.389 & 0.437 \\
+\bottomrule
+\multicolumn{4}{p{0.95\textwidth}}{Errores estándar entre paréntesis (robustos solo en la columna 1). *** p<0.01, ** p<0.05, * p<0.1. El R-cuadrado del MCGF es del modelo ponderado.}
+\end{tabular}
+\end{table}
+
+
+
+\end{document}
